@@ -16,10 +16,10 @@
 ==============================================================================*/
 
 // Qt includes
-#include <QDir>
 #include <QPointer>
-#include <QSound>
+#include <QSoundEffect>
 #include <QTimer>
+#include <QUrl>
 #include <QtPlugin>
 
 // Slicer includes
@@ -56,8 +56,8 @@ public:
   ~qSlicerWatchdogModulePrivate();
   
   QTimer UpdateAllWatchdogNodesTimer;
-  QPointer<QSound> WatchedNodeBecomeUpToDateSound;
-  QPointer<QSound> WatchedNodeBecomeOutdatedSound;
+  QPointer<QSoundEffect> WatchedNodeBecomeUpToDateSound;
+  QPointer<QSoundEffect> WatchedNodeBecomeOutdatedSound;
 };
 
 //-----------------------------------------------------------------------------
@@ -164,11 +164,13 @@ void qSlicerWatchdogModule::setup()
   {
     if (d->WatchedNodeBecomeUpToDateSound == NULL)
     {
-      d->WatchedNodeBecomeUpToDateSound = new QSound( QDir::toNativeSeparators( QString::fromStdString( watchdogLogic->GetModuleShareDirectory()+"/WatchedNodeUpToDate.wav" ) ) );
+      d->WatchedNodeBecomeUpToDateSound = new QSoundEffect();
+      d->WatchedNodeBecomeUpToDateSound->setSource( QUrl::fromLocalFile( QString::fromStdString( watchdogLogic->GetModuleShareDirectory()+"/WatchedNodeUpToDate.wav" ) ) );
     }
     if (d->WatchedNodeBecomeOutdatedSound == NULL)
     {
-      d->WatchedNodeBecomeOutdatedSound = new QSound( QDir::toNativeSeparators( QString::fromStdString( watchdogLogic->GetModuleShareDirectory()+"/WatchedNodeOutdated.wav" ) ) );
+      d->WatchedNodeBecomeOutdatedSound = new QSoundEffect();
+      d->WatchedNodeBecomeOutdatedSound->setSource( QUrl::fromLocalFile( QString::fromStdString( watchdogLogic->GetModuleShareDirectory()+"/WatchedNodeOutdated.wav" ) ) );
     }
   }
   else
