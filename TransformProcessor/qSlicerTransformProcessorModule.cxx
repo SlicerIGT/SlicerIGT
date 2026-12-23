@@ -33,12 +33,6 @@
 static const double UPDATE_OUTPUTS_PERIOD_SEC = 0.033; // about 30 fps update rate
 
 //-----------------------------------------------------------------------------
-#if (QT_VERSION < QT_VERSION_CHECK(5, 0, 0))
-#include <QtPlugin>
-Q_EXPORT_PLUGIN2(qSlicerTransformProcessorModule, qSlicerTransformProcessorModule);
-#endif
-
-//-----------------------------------------------------------------------------
 /// \ingroup Slicer_QtModules_TransformProcessor
 class qSlicerTransformProcessorModulePrivate
 {
