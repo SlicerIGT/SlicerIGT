@@ -155,22 +155,22 @@ void qSlicerVolumeReconstructionModuleWidget::setup()
   connect(d->ROIVisibilityButton, SIGNAL(clicked()), this, SLOT(onToggleROIVisible()));
 
   // Volume reconstruction parameters
-  connect(d->LiveUpdateIntervalSpinBox, SIGNAL(valueChanged(QString)), this, SLOT(updateMRMLFromWidget()));
-  connect(d->XSpacingSpinbox, SIGNAL(valueChanged(QString)), this, SLOT(updateMRMLFromWidget()));
-  connect(d->YSpacingSpinbox, SIGNAL(valueChanged(QString)), this, SLOT(updateMRMLFromWidget()));
-  connect(d->ZSpacingSpinbox, SIGNAL(valueChanged(QString)), this, SLOT(updateMRMLFromWidget()));
+  connect(d->LiveUpdateIntervalSpinBox, SIGNAL(valueChanged(double)), this, SLOT(updateMRMLFromWidget()));
+  connect(d->XSpacingSpinbox, SIGNAL(valueChanged(double)), this, SLOT(updateMRMLFromWidget()));
+  connect(d->YSpacingSpinbox, SIGNAL(valueChanged(double)), this, SLOT(updateMRMLFromWidget()));
+  connect(d->ZSpacingSpinbox, SIGNAL(valueChanged(double)), this, SLOT(updateMRMLFromWidget()));
   connect(d->InterpolationModeComboBox, SIGNAL(currentIndexChanged(int)), this, SLOT(updateMRMLFromWidget()));
   connect(d->OptimizationModeComboBox, SIGNAL(currentIndexChanged(int)), this, SLOT(updateMRMLFromWidget()));
   connect(d->CompoundingModeComboBox, SIGNAL(currentIndexChanged(int)), this, SLOT(updateMRMLFromWidget()));
   connect(d->FillHolesCheckBox, SIGNAL(stateChanged(int)), this, SLOT(updateMRMLFromWidget()));
-  connect(d->NumberOfThreadsSpinBox, SIGNAL(valueChanged(QString)), this, SLOT(updateMRMLFromWidget()));
-  connect(d->SkipIntervalSpinbox, SIGNAL(valueChanged(QString)), this, SLOT(updateMRMLFromWidget()));
-  connect(d->XClipRectangleOriginSpinBox, SIGNAL(valueChanged(QString)), this, SLOT(updateMRMLFromWidget()));
-  connect(d->YClipRectangleOriginSpinBox, SIGNAL(valueChanged(QString)), this, SLOT(updateMRMLFromWidget()));
-  connect(d->XClipRectangleSizeSpinBox, SIGNAL(valueChanged(QString)), this, SLOT(updateMRMLFromWidget()));
-  connect(d->YClipRectangleSizeSpinBox, SIGNAL(valueChanged(QString)), this, SLOT(updateMRMLFromWidget()));
-  connect(d->MinFanAngleSpinbox, SIGNAL(valueChanged(QString)), this, SLOT(updateMRMLFromWidget()));
-  connect(d->MaxFanAngleSpinbox, SIGNAL(valueChanged(QString)), this, SLOT(updateMRMLFromWidget()));
+  connect(d->NumberOfThreadsSpinBox, SIGNAL(valueChanged(int)), this, SLOT(updateMRMLFromWidget()));
+  connect(d->SkipIntervalSpinbox, SIGNAL(valueChanged(int)), this, SLOT(updateMRMLFromWidget()));
+  connect(d->XClipRectangleOriginSpinBox, SIGNAL(valueChanged(int)), this, SLOT(updateMRMLFromWidget()));
+  connect(d->YClipRectangleOriginSpinBox, SIGNAL(valueChanged(int)), this, SLOT(updateMRMLFromWidget()));
+  connect(d->XClipRectangleSizeSpinBox, SIGNAL(valueChanged(int)), this, SLOT(updateMRMLFromWidget()));
+  connect(d->YClipRectangleSizeSpinBox, SIGNAL(valueChanged(int)), this, SLOT(updateMRMLFromWidget()));
+  connect(d->MinFanAngleSpinbox, SIGNAL(valueChanged(int)), this, SLOT(updateMRMLFromWidget()));
+  connect(d->MaxFanAngleSpinbox, SIGNAL(valueChanged(int)), this, SLOT(updateMRMLFromWidget()));
 
   connect(d->ResetButton, SIGNAL(clicked()), this, SLOT(onReset()));
   connect(d->ApplyButton, SIGNAL(clicked()), this, SLOT(onApply()));
