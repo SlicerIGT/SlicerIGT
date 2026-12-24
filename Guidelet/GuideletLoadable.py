@@ -114,7 +114,7 @@ class GuideletWidget(ScriptedLoadableModuleWidget):
       idx = self.configurationsComboBox.findText(settings.value(self.moduleName + '/MostRecentConfiguration'))
       self.configurationsComboBox.setCurrentIndex(idx)
 
-    self.configurationsComboBox.connect('currentIndexChanged(const QString &)', self.onConfigurationChanged)
+    self.configurationsComboBox.connect('currentTextChanged(const QString &)', self.onConfigurationChanged)
 
   def onConfigurationChanged(self, selectedConfigurationName):
     self.selectedConfigurationName = selectedConfigurationName
